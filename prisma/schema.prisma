@@ -12,10 +12,20 @@ datasource db {
   provider = "postgresql"
 }
 
+enum UnidadMedida {
+  PIEZA
+  METRO
+  KILO
+  LITRO
+}
+
 model Producto {
-  id        Int      @id @default(autoincrement())
+  id        Int          @id @default(autoincrement())
   nombre    String
-  precio    Decimal  @db.Decimal(10, 2)
-  stock     Int      @default(0)
-  createdAt DateTime @default(now())
+  /// Precio por una unidad: por pieza, metro, kilo o litro.
+  precio    Decimal      @db.Decimal(10, 2)
+  unidad    UnidadMedida @default(PIEZA)
+  /// Existencia en la unidad del producto; admite fracciones (2.5 metros).
+  stock     Decimal      @default(0) @db.Decimal(12, 3)
+  createdAt DateTime     @default(now())
 }
